@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.function.Supplier;
 
 public class Main {
     static final int SEGUNDOS = 100;
@@ -12,8 +13,8 @@ public class Main {
         long semente = args.length > 0 ? Long.parseLong(args[0]) : 2026L;
         String selecao = args.length > 1 ? args[1] : "todos";
         if (args.length > 2 || !(selecao.equals("todos") || selecao.equals("first")
-                || selecao.equals("worst"))) {
-            throw new IllegalArgumentException("Uso: Main [semente inteira] [todos|first|worst]");
+                || selecao.equals("next") || selecao.equals("best") || selecao.equals("worst"))) {
+            throw new IllegalArgumentException("Uso: Main [semente inteira] [todos|first|next|best|worst]");
         }
 
         Carga[] cargas = new Carga[EXECUCOES];
@@ -29,16 +30,22 @@ public class Main {
         System.out.println("Medias das 100 execucoes:");
         System.out.println("Algoritmo;Alocados;Descartados;Sucesso (%);Ocupacao (%);Blocos livres;Maior livre;Blocos examinados/tentativa");
 
-        if (!selecao.equals("worst")) {
-            imprimirMedias("First Fit", cargas, false);
+        if (selecao.equals("todos") || selecao.equals("first")) {
+            imprimirMedias("First Fit", cargas, FirstFit::new);
         }
-        if (!selecao.equals("first")) {
-            imprimirMedias("Worst Fit", cargas, true);
+        if (selecao.equals("todos") || selecao.equals("next")) {
+            imprimirMedias("Next Fit", cargas, NextFit::new);
         }
-        System.out.println("Esta comparacao executa somente First Fit e Worst Fit.");
+        if (selecao.equals("todos") || selecao.equals("best")) {
+            imprimirMedias("Best Fit", cargas, BestFit::new);
+        }
+        if (selecao.equals("todos") || selecao.equals("worst")) {
+            imprimirMedias("Worst Fit", cargas, WorstFit::new);
+        }
     }
 
-    private static void imprimirMedias(String nome, Carga[] cargas, boolean worstFit) {
+    private static void imprimirMedias(String nome, Carga[] cargas,
+            Supplier<AlgoritmoDeAlocacao> fabrica) {
         double alocados = 0;
         double descartados = 0;
         double sucesso = 0;
@@ -47,7 +54,8 @@ public class Main {
         double maior = 0;
         double examinados = 0;
         for (Carga carga : cargas) {
-            AlgoritmoDeAlocacao algoritmo = worstFit ? new WorstFit() : new FirstFit();
+            // instancia nova por execucao: contadores e ponteiro do Next Fit zerados
+            AlgoritmoDeAlocacao algoritmo = fabrica.get();
             Metricas metricas = simular(algoritmo, carga);
             alocados += metricas.alocados;
             descartados += metricas.descartados;

@@ -54,6 +54,8 @@ Opcionalmente, é possível informar a semente e quais algoritmos rodar:
 java -cp out Main 2026 todos
 ```
 
+O segundo argumento pode ser `todos`, `first`, `next`, `best` ou `worst`.
+
 A saída é impressa separada por `;` e com vírgula decimal, pronta para colar em uma planilha.
 
 ### Testes
@@ -71,11 +73,11 @@ Médias de 100 execuções, semente 2026:
 | Algoritmo | Alocados | Descartados | Sucesso (%) | Ocupação (%) | Blocos livres | Maior livre | Blocos/tentativa |
 |---|---|---|---|---|---|---|---|
 | First Fit | 179,13 | 20,87 | 89,57 | 58,52 | 9,86 | 287,15 | 19,02 |
-| Next Fit | – | – | – | – | – | – | – |
-| Best Fit | – | – | – | – | – | – | – |
+| Next Fit | 179,02 | 20,98 | 89,51 | 57,59 | 10,27 | 197,46 | 9,12 |
+| Best Fit | 180,34 | 19,66 | 90,17 | 59,76 | 9,57 | 290,43 | 30,30 |
 | Worst Fit | 177,08 | 22,92 | 88,54 | 54,70 | 10,19 | 177,10 | 29,48 |
 
-A análise completa está no relatório do projeto.
+Em resumo: o **Best Fit** teve o melhor aproveitamento da memória, o **Next Fit** a busca mais rápida (menos da metade dos blocos examinados pelo First Fit), o **First Fit** o melhor equilíbrio entre os dois e o **Worst Fit** o pior resultado em sucesso e ocupação. A análise completa está no relatório do projeto.
 
 ## Licença
 

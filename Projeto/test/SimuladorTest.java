@@ -139,7 +139,7 @@ public class SimuladorTest {
             }
             carga.quantidadesRemocao[segundo] = 2;
         }
-        for (AlgoritmoDeAlocacao algoritmo : new AlgoritmoDeAlocacao[] {new FirstFit(), new WorstFit()}) {
+        for (AlgoritmoDeAlocacao algoritmo : new AlgoritmoDeAlocacao[] {new FirstFit(), new BestFit(), new WorstFit()}) {
             Main.Metricas m = Main.simular(algoritmo, carga);
             verificar(m.alocados == 200 && m.descartados == 0 && m.taxaSucesso == 100,
                     "Todos os processos devem ser alocados nesta carga");
@@ -175,7 +175,7 @@ public class SimuladorTest {
     }
 
     private static void invariantesDuranteAlocacoesEDesalocacoes() {
-        for (AlgoritmoDeAlocacao algoritmo : new AlgoritmoDeAlocacao[] {new FirstFit(), new WorstFit()}) {
+        for (AlgoritmoDeAlocacao algoritmo : new AlgoritmoDeAlocacao[] {new FirstFit(), new NextFit(), new BestFit(), new WorstFit()}) {
             Memoria memoria = new Memoria();
             GeradorDeProcessos gerador = new GeradorDeProcessos(2026);
             Random remocoes = new Random(7);
